@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LiveSearch TV Shows (TVMaze)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <main class="max-w-5xl mx-auto p-4 sm:p-6">
+      <header class="mb-6">
+        <h1 class="text-2xl sm:text-3xl font-semibold">Пошук серіалів</h1>
+        <p class="text-slate-400">LiveSearch з TVMaze API</p>
+      </header>
+
+      <div class="relative">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M10.5 3.75a6.75 6.75 0 1 0 4.243 11.957l3.775 3.775a.75.75 0 1 0 1.06-1.06l-3.775-3.776A6.75 6.75 0 0 0 10.5 3.75Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <input
+          id="search"
+          type="search"
+          placeholder="Почніть вводити назву серіалу…"
+          class="w-full rounded-2xl bg-slate-900 border border-slate-800 focus:border-indigo-500 outline-none py-3 pl-11 pr-12 shadow-inner"
+          autocomplete="off"
+          aria-label="Пошук серіалів"
+        />
+        <button
+          id="clearBtn"
+          class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 text-sm rounded-xl border border-slate-700 hover:bg-slate-800 hidden"
+          type="button"
+        >
+          Очистити
+        </button>
+      </div>
+
+      <div id="status" class="mt-3 text-sm text-slate-400">
+        Введіть ≥ 2 символи для початку пошуку.
+      </div>
+
+      <section
+        id="results"
+        class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+        aria-live="polite"
+        aria-busy="false"
+      ></section>
+
+      <template id="cardTemplate">
+        <article
+          class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden hover:border-indigo-500 transition"
+        >
+          <div class="aspect-[2/3] bg-slate-800">
+            <img class="w-full h-full object-cover" alt="" loading="lazy" />
+          </div>
+          <div class="p-3">
+            <h3 class="font-medium line-clamp-2"></h3>
+            <p class="text-xs text-slate-400 mt-1">
+              <span class="year"></span>
+            </p>
+          </div>
+        </article>
+      </template>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
